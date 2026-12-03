@@ -73,7 +73,7 @@ export function FloatingWhatsApp() {
       {showBubble && (
         <div
           role="status"
-          className="relative mb-3 w-64 max-w-[calc(100vw-2rem)] rounded-2xl bg-card p-4 pr-9 text-sm text-ink shadow-xl ring-1 ring-line"
+          className="relative mb-3 hidden w-64 max-w-[calc(100vw-2rem)] md:block rounded-2xl bg-card p-4 pr-9 text-sm text-ink shadow-xl ring-1 ring-line"
         >
           {f.bubbleText}
           <button
