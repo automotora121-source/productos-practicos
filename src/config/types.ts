@@ -116,6 +116,7 @@ export type SiteConfig = {
     hero: boolean;
     marquee: boolean;
     categories: boolean;
+    beforeAfter: boolean;
     gallery: boolean;
     whyUs: boolean;
     kpis: boolean;
@@ -154,12 +155,24 @@ export type SiteConfig = {
     items: {
       name: string;
       description: string;
+      products: string[];
       image: Img;
+      images?: Img[];
       /** object-position CSS de la foto en la card (ej. "30% center") */
       position?: string;
       /** Mensaje de WhatsApp propio; si falta usa whatsapp.messages.product */
       message?: string;
     }[];
+  };
+
+  beforeAfter: {
+    title: string;
+    intro: string;
+    before: Img;
+    after: Img;
+    beforeLabel: string;
+    afterLabel: string;
+    instruction: string;
   };
 
   gallery: {

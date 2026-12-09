@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Categories } from "@/components/Categories";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { Gallery } from "@/components/Gallery";
 import { WhyUs } from "@/components/WhyUs";
 import { Kpis } from "@/components/Kpis";
@@ -17,6 +18,7 @@ export default function Home() {
   // prendidas; las "full" (kpis) van a ancho completo con su propio fondo.
   const parts: { key: string; node: React.ReactNode; full?: boolean }[] = [
     s.categories && { key: "categories", node: <Categories /> },
+    s.beforeAfter && { key: "beforeAfter", node: <BeforeAfter /> },
     s.gallery && { key: "gallery", node: <Gallery /> },
     s.whyUs && { key: "whyUs", node: <WhyUs /> },
     s.kpis && { key: "kpis", node: <Kpis />, full: true },

@@ -18,9 +18,9 @@ export const practicos: SiteConfig = {
   },
 
   meta: {
-    title: "Productos Prácticos | Parrilleros a medida, estufas y herrería en Uruguay",
+    title: "Productos Prácticos | Frentes de parrillero y productos para el asado",
     description:
-      "Parrilleros, puertas guillotina, estufas a leña, escaleras y portones a medida. Viajamos a todo el país para medir e instalar. Consultá por WhatsApp.",
+      "Frentes de parrillero, parrilleros y accesorios para el asado, fabricados a medida en Uruguay. Consultá por WhatsApp.",
     lang: "es-UY",
   },
 
@@ -61,8 +61,8 @@ export const practicos: SiteConfig = {
       showAfterScroll: 300,
     },
     messages: {
-      general: "Hola! Vi la página de Productos Prácticos y quiero hacer una consulta.",
-      floating: "Hola! Quiero consultar por un trabajo en metal.",
+      general: "Hola! Vi la página de Productos Prácticos y quiero consultar por un producto para el asado.",
+      floating: "Hola! Quiero consultar por un frente de parrillero o un producto para el asado.",
       product: "Hola! Me interesa {producto}. ¿Me pasan información y precio?",
     },
   },
@@ -82,17 +82,18 @@ export const practicos: SiteConfig = {
     hero: true,
     marquee: true,
     categories: true,
+    beforeAfter: true,
     gallery: true,
     whyUs: true,
-    kpis: true,
-    reviews: true,
+    kpis: false,
+    reviews: false,
     contact: true,
     footer: true,
     floatingWhatsapp: true,
   },
 
   marquee: {
-    items: ["Envíos a todo el país", "Fabricación propia"],
+    items: ["Frentes de parrillero a medida", "Productos para el fuego", "Envíos a todo el país"],
     durationSeconds: 30,
   },
 
@@ -100,106 +101,98 @@ export const practicos: SiteConfig = {
     title: "Hecho en metal.",
     highlight: "Hecho para durar.",
     subtitle:
-      "Parrilleros, puertas guillotina, estufas, campanas y asadores criollos. Diseñamos y fabricamos a tu medida, y te lo enviamos a donde estés.",
+      "Puertas corredizas, guillotinas, cajones, carros y revestimientos para transformar tu parrillero. Diseñamos y fabricamos cada pieza a medida.",
     fotos: [
+      { ...img("cat-puertas-guillotina.jpg", "Frente de parrillero negro con puerta guillotina y cajonería") },
       { ...img("hero-parrillero.jpg", "Parrillero de metal con cajonería negra bajo una pérgola de madera") },
-      { ...img("hero-estufa.jpg", "Estufa a leña de metal con campana negra, encendida") },
-      { ...img("hero-estructura-51.jpg", "Portón y reja de hierro negro fabricados a medida") },
-      { ...img("hero-escalera-144.jpg", "Escalera metálica exterior con peldaños de chapa desplegada y baranda") },
+      { ...img("trabajo-03.jpg", "Parrillero de metal con cajonería negra y pared de ladrillo a la vista") },
+      { ...img("cat-parrilleros.png", "Parrillero redondo de metal con rejilla y tapa") },
       // Para ajustar un encuadre: { ...img("x.jpg", "alt"), position: "center 30%" }
     ],
     intervalSeconds: 5,
     dotLabel: "Ver foto {n}",
-    cta: "Pedí tu presupuesto",
+    cta: "Consultá por tu frente",
     secondaryCta: { label: "Ver productos", href: "#productos" },
   },
 
   categories: {
-    title: "Lo que fabricamos",
+    title: "Productos para el fuego",
     intro:
-      "Cada espacio es distinto, por eso no trabajamos con modelos de catálogo. Venimos, medimos y diseñamos la pieza para tu parrillero, tu living o tu quincho, y la fabricamos en nuestro taller.",
+      "Elegí la solución para tu quincho y contanos qué necesitás. Trabajamos cada producto pensando en el fuego, el uso y las medidas de tu espacio.",
     cardCta: "Consultar",
     items: [
       {
-        name: "Parrilleros",
-        description: "Robustos, hechos en metal y terminados a mano.",
-        image: img("trabajo-07.jpg", "Parrilla de metal inclinada con brasero y asador dentro de un parrillero de ladrillo"),
-        message: "Hola! Me interesa un parrillero. ¿Me pasan información y precio?",
-        // position: "center",
-      },
-      {
-        name: "Puertas guillotina y frentes",
-        description: "Seguras, resistentes al calor y a medida de tu quincho.",
+        name: "Frentes de parrillero",
+        description:
+          "Diseñamos y fabricamos frentes completos adaptados a las medidas y características de cada parrillero. Combinamos funcionalidad, resistencia y una terminación prolija para aprovechar mejor el espacio y facilitar el uso diario.",
+        products: ["Puertas corredizas", "Puertas guillotina", "Cajones", "Carros", "Revestimientos a medida"],
         image: img("cat-puertas-guillotina.jpg", "Frente de parrillero negro con puerta guillotina y cajonería"),
-        message: "Hola! Me interesa una puerta guillotina o un frente para parrillero. ¿Me pasan información y precio?",
-        // position: "center",
+        images: [
+          img("frente1.jpeg", "Frente de parrillero 1"),
+          img("frente2.jpeg", "Frente de parrillero 2"),
+        ],
+        message: "Hola! Me interesa un frente de parrillero. ¿Me pasan información y precio?",
       },
       {
-        name: "Estufas y campanas",
-        description: "Calor para todo el invierno y humo afuera, a tu medida.",
-        image: img("cat-campanas.jpg", "Estufa a leña con campana de metal negra, encendida"),
-        message: "Hola! Me interesa una estufa o una campana. ¿Me pasan información y precio?",
-        // position: "center",
+        name: "Parrilleros",
+        description:
+          "Fabricamos parrilleros pensados para cada espacio y forma de cocinar. Pueden realizarse completamente a medida, tanto para espacios fijos como para quienes necesitan una solución práctica y transportable.",
+        products: ["Parrilleros abiertos", "Parrilleros cerrados", "Parrilleros portátiles", "Parrilleros modulares"],
+        image: img("cat-parrilleros.png", "Parrillero redondo de metal con rejilla y tapa"),
+        images: [
+          img("hero-parrillero.jpg", "Parrillero de metal con cajonería negra bajo una pérgola de madera"),
+          img("trabajo-07.jpg", "Parrilla de metal inclinada con brasero y asador dentro de un parrillero de ladrillo"),
+          img("cat-parrilleros.png", "Parrillero redondo de metal con rejilla y tapa"),
+        ],
+        message: "Hola! Me interesa un parrillero. ¿Me pasan información y precio?",
       },
       {
-        name: "Asadores criollos",
-        description: "El clásico de la estaca, hecho para durar toda una vida.",
-        image: img("cat-asadores-criollos.jpg", "Cordero al asador criollo de metal sobre el fuego, en un jardín"),
-        message: "Hola! Me interesa un asador criollo. ¿Me pasan información y precio?",
-        // position: "center",
-      },
-      {
-        name: "Artículos para el fuego",
-        description: "Accesorios y herramientas para trabajar la leña y las brasas como se debe.",
+        name: "Accesorios para el asado",
+        description:
+          "Creamos accesorios resistentes y funcionales para acompañar distintos tipos de cocción al fuego. Cada pieza puede adaptarse en tamaño y terminación según las necesidades del cliente.",
+        products: ["Cruces de asar", "Bandejas", "Otros complementos"],
         image: img("cat-articulos-fuego.jpg", "Parrilla cilíndrica de metal con rejilla desplegada y puerta con pasador"),
-        message: "Hola! Me interesan artículos para el fuego. ¿Me pasan información y precio?",
-        // position: "center",
-      },
-      {
-        name: "Escaleras",
-        description: "Firmes, prolijas y a la medida de tu espacio.",
-        image: img("cat-escaleras.png", "Escalera metálica con peldaños de madera y baranda"),
-        message: "Hola! Me interesa una escalera metálica. ¿Me pasan información y presupuesto?",
-        // position: "center",
-      },
-      {
-        name: "Portones y rejas",
-        description: "Seguros y a la medida de tu entrada.",
-        image: img("hero-estructura-51.jpg", "Portón y reja de hierro negro en el frente de una casa"),
-        message: "Hola! Me interesan portones o rejas. ¿Me pasan información y presupuesto?",
-        // position: "center",
-      },
-      {
-        name: "Muebles metálicos",
-        description: "Mesas, estantes y banquetas: lo que imagines, en hierro.",
-        image: img("cat-estructuras-muebles.jpg", "Estantería de estructura de metal negro con estantes de madera"),
-        message: "Hola! Me interesa un mueble metálico. ¿Me pasan información y presupuesto?",
-        // position: "center",
+        images: [
+          img("cat-asadores-criollos.jpg", "Cordero al asador criollo de metal sobre el fuego, en un jardín"),
+          img("trabajo-04.png", "Leñeras de metal negro con malla, llenas de leña, en una terraza"),
+        ],
+        message: "Hola! Me interesan accesorios para el asado. ¿Me pasan información y precio?",
       },
     ],
   },
 
-  gallery: {
-    title: "Trabajos terminados",
+  beforeAfter: {
+    title: "TRANSFORMAMOS TU PARRILLERO",
     intro:
-      "Cada foto es un proyecto real, hecho a medida para alguien que nos contó qué necesitaba. Mirá lo que entregamos en casas, quinchos y barbacoas de Uruguay.",
+      "Deslizá la imagen y descubrí cómo un frente fabricado a medida puede transformar por completo el espacio, mejorar su terminación y sumar soluciones prácticas de guardado.",
+    before: img("vistafrente2.jpeg", "Parrillero de mampostería antes de colocar el frente"),
+    after: img("vistafrente1.jpeg", "Parrillero terminado con frente negro fabricado a medida"),
+    beforeLabel: "Antes",
+    afterLabel: "Después",
+    instruction: "Deslizá para comparar",
+  },
+
+  gallery: {
+    title: "Trabajos hechos a medida",
+    intro:
+      "Cada proyecto parte de un espacio y una necesidad diferente. Mirá algunos de nuestros frentes, parrilleros y accesorios fabricados para acompañar momentos alrededor del fuego.",
     items: [
       img("hero-parrillero.jpg", "Parrillero de metal con cajonería negra bajo una pérgola de madera"),
-      img("trabajo-02.jpg", "Estufa de metal con campana encendida, con leña"),
-      img("trabajo-03.jpg", "Parrillero de metal con cajonería negra y pared de ladrillo a la vista"),
-      img("trabajo-04.png", "Leñeras de metal negro con malla, llenas de leña, en una terraza"),
-      img("trabajo-05.jpg", "Puerta interior de metal negro y vidrio con manija larga"),
-      img("trabajo-06.png", "Banquetas de metal con asiento de madera"),
-      img("trabajo-porton.jpg", "Portón de metal fabricado a medida"),
       img("trabajo-08.jpg", "Cordero a la estaca sobre asador de metal junto al fuego"),
-      img("cat-parrilleros.png", "Parrillero redondo de metal con rejilla y tapa"),
+      img("cat-puertas-guillotina.jpg", "Frente de parrillero negro con puerta guillotina y cajonería"),
+      img("trabajo-02.jpg", "Parrillero cerrado de metal con fuego encendido"),
+      img("trabajo-03.jpg", "Parrillero de metal con cajonería negra y pared de ladrillo a la vista"),
+      img("cat-articulos-fuego.jpg", "Parrilla cilíndrica de metal con rejilla desplegada y puerta con pasador"),
+      img("cat-asadores-criollos.jpg", "Cordero al asador criollo de metal sobre el fuego, en un jardín"),
+      img("trabajo-07.jpg", "Parrilla de metal inclinada con brasero y asador dentro de un parrillero de ladrillo"),
+      img("trabajo-04.png", "Leñeras de metal negro con malla, llenas de leña, en una terraza"),
     ],
   },
 
   whyUs: {
-    title: "Metal bien trabajado, de punta a punta",
+    title: "Pensado para disfrutar el fuego",
     intro:
-      "Lo que hacemos tiene que aguantar fuego, calor y años de uso. Por eso cuidamos cada soldadura, cada terminación y cada mano de pintura: un trabajo en metal bien hecho se usa toda la vida.",
+      "Cada producto está pensado para acompañar tus asados y adaptarse al espacio donde vas a disfrutarlo.",
     items: [
       {
         icon: "uruguay",
@@ -208,33 +201,21 @@ export const practicos: SiteConfig = {
       },
       {
         icon: "hammer",
-        title: "Fabricación propia",
-        text: "Hacemos todo nosotros: sin intermediarios y con control de calidad en cada pieza.",
+        title: "Productos para el asado",
+        text: "Trabajamos con soluciones enfocadas en frentes, parrilleros y accesorios para el fuego.",
       },
       {
         icon: "ruler",
         title: "A medida",
-        text: "Adaptamos cada trabajo a tu espacio, tus gustos y tu presupuesto.",
+        text: "Adaptamos cada producto a las medidas y necesidades de tu quincho.",
       },
     ],
   },
 
-  kpisIntro:
-    "No importa dónde estés: viajamos a todo el país para medir e instalar. Y si preferís, coordinamos todo por WhatsApp y te lo enviamos listo.",
-  kpis: [
-    { valor: "19", etiqueta: "Departamentos con envío" },
-    { valor: "+8", etiqueta: "Años de experiencia" }, // TODO confirmar con cliente
-    { valor: "+300", etiqueta: "Trabajos realizados" }, // TODO confirmar con cliente
-    { valor: "100%", etiqueta: "Fabricación propia" }, // TODO confirmar con cliente
-  ],
+  kpisIntro: "Coordinamos tu consulta por WhatsApp y te ayudamos a encontrar la solución adecuada para tu parrillero.",
+  kpis: [],
 
-  reviews: [
-    { texto: "El parrillero quedó impecable y lo instalaron en el día. Se nota la calidad del material.", nombre: "Cliente de ejemplo", localidad: "—", estrellas: 5, ejemplo: true },
-    { texto: "Hicimos la estufa a medida para el living y calienta toda la casa.", nombre: "Cliente de ejemplo", localidad: "—", estrellas: 5, ejemplo: true },
-    { texto: "Nos mandaron la puerta guillotina al interior sin problema, llegó perfecta.", nombre: "Cliente de ejemplo", localidad: "—", estrellas: 5, ejemplo: true },
-    { texto: "Muy buena atención por WhatsApp, nos asesoraron con las medidas.", nombre: "Cliente de ejemplo", localidad: "—", estrellas: 5, ejemplo: true },
-    { texto: "La escalera quedó firme y prolija, cumplieron con los tiempos.", nombre: "Cliente de ejemplo", localidad: "—", estrellas: 5, ejemplo: true },
-  ],
+  reviews: [],
   reviewsUrl: null, // ej. "https://g.page/..." para mostrar el link "Ver más reseñas"
   reviewsSection: {
     title: "Lo que dicen nuestros clientes",
@@ -248,13 +229,13 @@ export const practicos: SiteConfig = {
   },
 
   contact: {
-    title: "¿Tenés un proyecto en mente?",
-    text: "Contanos qué necesitás y te asesoramos por WhatsApp. Hacemos envíos a todo el país.",
-    foto: { ...img("hero-estufa.jpg", "Estufa de metal con campana encendida") },
+    title: "Armemos tu espacio para el asado",
+    text: "Contanos qué producto estás buscando, qué medidas tiene tu parrillero y te asesoramos por WhatsApp.",
+    foto: { ...img("cat-puertas-guillotina.jpg", "Frente de parrillero negro con puerta guillotina y cajonería") },
     form: {
       nameLabel: "Nombre",
       messageLabel: "¿Qué necesitás?",
-      messagePlaceholder: "Ej: parrillero de 1,20 m para el fondo",
+      messagePlaceholder: "Ej: frente de parrillero de 1,20 m con guillotina",
       submit: "Enviar por WhatsApp",
       requiredError: "Completá este campo",
       messageTemplate: "Hola, soy {nombre}. {mensaje}",
@@ -262,7 +243,7 @@ export const practicos: SiteConfig = {
   },
 
   footer: {
-    text: "Parrilleros, estufas y herrería a medida. Viajamos a todo el país.",
+    text: "Frentes de parrillero, parrilleros y accesorios para el asado.",
     contactTitle: "Contacto",
     copyright: "© {year} {name}",
     shipping: "Envíos a todo el país",

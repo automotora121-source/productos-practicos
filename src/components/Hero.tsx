@@ -18,11 +18,15 @@ export function Hero() {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
+    const reducedTimer = window.setTimeout(() => setReduced(mq.matches), 0);
     const onChange = () => setReduced(mq.matches);
     mq.addEventListener("change", onChange);
-    setStarted(true);
-    return () => mq.removeEventListener("change", onChange);
+    const startedTimer = window.setTimeout(() => setStarted(true), 0);
+    return () => {
+      window.clearTimeout(reducedTimer);
+      window.clearTimeout(startedTimer);
+      mq.removeEventListener("change", onChange);
+    };
   }, []);
 
   // Reinicia el timer en cada cambio (también al hacer click o swipe)
