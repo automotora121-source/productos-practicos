@@ -169,7 +169,6 @@ export const practicos: SiteConfig = {
     after: img("vistafrente1.jpeg", "Parrillero terminado con frente negro fabricado a medida"),
     beforeLabel: "Antes",
     afterLabel: "Después",
-    instruction: "Deslizá para comparar",
   },
 
   gallery: {

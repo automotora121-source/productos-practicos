@@ -172,7 +172,6 @@ export type SiteConfig = {
     after: Img;
     beforeLabel: string;
     afterLabel: string;
-    instruction: string;
   };
 
   gallery: {

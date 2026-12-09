@@ -12,6 +12,7 @@ export function BeforeAfter() {
   const animationFrame = useRef<number | null>(null);
   const animationStarted = useRef(false);
   const animating = useRef(false);
+  const pointerId = useRef<number | null>(null);
 
   const cancelAnimation = useCallback(() => {
     if (animationFrame.current !== null) {
@@ -20,6 +21,12 @@ export function BeforeAfter() {
     }
     animating.current = false;
   }, []);
+
+  const setPositionFromPointer = (clientX: number, element: HTMLDivElement) => {
+    const rect = element.getBoundingClientRect();
+    const percentage = ((clientX - rect.left) / rect.width) * 100;
+    setPosition(Math.max(0, Math.min(100, percentage)));
+  };
 
   useEffect(() => {
     if (!container) return;
@@ -77,7 +84,51 @@ export function BeforeAfter() {
     <section id="antes-despues" className="container-site py-16 md:py-24">
       <SectionHeading title={beforeAfter.title} intro={beforeAfter.intro} />
 
-      <div ref={setContainer} className="relative mx-auto overflow-hidden rounded-2xl border border-line bg-surface-alt shadow-sm">
+      <div
+        ref={setContainer}
+        role="slider"
+        tabIndex={0}
+        aria-label="Comparar antes y después"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(position)}
+        aria-valuetext={`${Math.round(position)}% de comparación`}
+        className="relative mx-auto touch-pan-y overflow-hidden rounded-2xl border border-line bg-surface-alt shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        onPointerDown={(event) => {
+          cancelAnimation();
+          pointerId.current = event.pointerId;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          setPositionFromPointer(event.clientX, event.currentTarget);
+        }}
+        onPointerMove={(event) => {
+          if (pointerId.current !== event.pointerId) return;
+          setPositionFromPointer(event.clientX, event.currentTarget);
+        }}
+        onPointerUp={(event) => {
+          if (pointerId.current !== event.pointerId) return;
+          pointerId.current = null;
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+        }}
+        onPointerCancel={(event) => {
+          if (pointerId.current !== event.pointerId) return;
+          pointerId.current = null;
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+        }}
+        onKeyDown={(event) => {
+          const step = event.shiftKey ? 10 : 1;
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight" || event.key === "Home" || event.key === "End") {
+            event.preventDefault();
+            cancelAnimation();
+            if (event.key === "Home") setPosition(0);
+            else if (event.key === "End") setPosition(100);
+            else setPosition((current) => Math.max(0, Math.min(100, current + (event.key === "ArrowRight" ? step : -step))));
+          }
+        }}
+      >
         <div className="relative aspect-[4/3] w-full select-none md:aspect-[16/9]">
           <div
             className="absolute inset-0 overflow-hidden"
@@ -128,26 +179,7 @@ export function BeforeAfter() {
             {beforeAfter.afterLabel}
           </span>
 
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={position}
-            onPointerDown={cancelAnimation}
-            onTouchStart={cancelAnimation}
-            onKeyDown={cancelAnimation}
-            onChange={(event) => {
-              cancelAnimation();
-              setPosition(Number(event.target.value));
-            }}
-            aria-label="Comparar antes y después"
-            aria-valuetext={`${position}% de comparación`}
-            className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0"
-          />
         </div>
-        <p className="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
-          {beforeAfter.instruction}
-        </p>
       </div>
     </section>
   );
